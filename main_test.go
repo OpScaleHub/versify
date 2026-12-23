@@ -93,6 +93,7 @@ func TestRunErrors(t *testing.T) {
 	if err := run([]string{"--dir", dir, "--prerelease", "01"}, &stdout, &stderr); err == nil {
 		t.Error("expected error for invalid prerelease")
 	}
+	t.Setenv("GITHUB_OUTPUT", "")
 	if err := run([]string{"--dir", dir, "--github-output"}, &stdout, &stderr); err == nil {
 		t.Error("expected error when GITHUB_OUTPUT is unset")
 	}
