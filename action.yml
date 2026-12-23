@@ -1,34 +1,74 @@
 name: 'Versify'
-description: 'A GitHub Action to automatically determine the next semantic version based on Conventional Commits.'
+description: 'Automatically determine the next semantic version from Conventional Commits.'
 author: 'OpScaleHub'
 
 inputs:
   prefix:
-    description: 'The prefix for the version tag (e.g., v, k8s).'
+    description: 'The prefix for the version tag (e.g., v, k8s-).'
     required: false
     default: 'v'
   baseline:
-    description: 'A specific version to use as the starting point, instead of the latest Git tag.'
+    description: 'A SemVer version or Git ref to use as the starting point instead of the latest tag.'
     required: false
     default: ''
   add-suffix:
-    description: 'Always add a suffix to the new version (e.g., for pre-releases or build metadata).'
+    description: 'Always add a suffix to the new version (e.g., for pre-releases or builds).'
     required: false
     default: 'false'
   suffix-format:
-    description: 'The format for the suffix when --add-suffix is used. Options: short-hash, datetime.'
+    description: 'The format for the suffix when add-suffix is true. Options: short-hash, datetime.'
     required: false
     default: 'short-hash'
+  prerelease:
+    description: 'A SemVer prerelease identifier (e.g., rc or rc.1).'
+    required: false
+    default: ''
+  build-metadata:
+    description: 'SemVer build metadata (e.g., build.1).'
+    required: false
+    default: ''
+  initial-version:
+    description: 'Version to start from when no release tag exists.'
+    required: false
+    default: '0.0.0'
+  path:
+    description: 'Only analyze commits touching this path.'
+    required: false
+    default: ''
+  config:
+    description: 'Path to a .versify.yaml configuration file.'
+    required: false
+    default: ''
+  no-config:
+    description: 'Ignore any .versify.yaml configuration file.'
+    required: false
+    default: 'false'
+  working-directory:
+    description: 'Directory of the Git repository to analyze.'
+    required: false
+    default: '.'
+  verbose:
+    description: 'Log every analyzed commit and its parsed bump.'
+    required: false
+    default: 'false'
   github-token:
-    description: 'GitHub token to access repository information.'
+    description: 'Deprecated: unused; retained for compatibility with existing workflows.'
     required: false
     default: ${{ github.token }}
 
 outputs:
   new_version:
-    description: 'The calculated new version string.'
+    description: 'The calculated version string, including prefix and any suffix.'
   should_bump:
-    description: 'A boolean indicating if a version bump occurred.'
+    description: 'Whether a new, untagged version should be released ("true" or "false").'
+  bump:
+    description: 'The highest SemVer bump found: major, minor, patch or none.'
+  current_version:
+    description: 'The starting version used for the calculation (with prefix).'
+  previous_version:
+    description: 'The previous release tag, or empty if none.'
+  release_notes:
+    description: 'Grouped Markdown release notes for the analyzed commits.'
 
 runs:
   using: 'docker'

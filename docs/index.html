@@ -27,7 +27,7 @@
         <section class="hero">
             <div class="hero-content">
                 <h1>Automate Your Versioning Workflow</h1>
-                <p>Versify is a simple, yet powerful tool for Go projects that automates semantic versioning based on your commit messages. Spend less time tagging and more time coding.</p>
+                <p>Versify is a simple, yet powerful tool that automates semantic versioning based on your commit messages. Spend less time tagging and more time coding.</p>
                 <a href="https://github.com/OpScaleHub/versify/releases/latest" class="cta-button" target="_blank">Get Started</a>
             </div>
         </section>
@@ -38,24 +38,24 @@
                 <div class="card">
                     <i class="fas fa-cogs"></i>
                     <h3>Conventional Commits</h3>
-                    <p>Leverages the Conventional Commits specification to automatically determine version bumps.</p>
+                    <p>Determines version bumps from Conventional Commits, including ! and BREAKING CHANGE footers.</p>
                 </div>
                 <div class="card">
                     <i class="fas fa-code-branch"></i>
                     <h3>Git-Powered</h3>
-                    <p>Works seamlessly with your existing Git workflow. No extra configuration needed.</p>
+                    <p>Strict SemVer tag resolution that ignores prerelease builds, with no extra configuration needed.</p>
                 </div>
                 <div class="card">
                     <i class="fas fa-rocket"></i>
-                    <h3>Simple & Fast</h3>
-                    <p>A single binary that analyzes your commit history and suggests the next version in seconds.</p>
+                    <h3>Simple &amp; Fast</h3>
+                    <p>A single binary with JSON output, release notes, and a ready-to-use GitHub Action.</p>
                 </div>
             </div>
         </section>
 
         <section id="installation" class="installation">
             <h2>Installation</h2>
-            <p>Download the pre-compiled binary for your OS from the <a href="https://github.com/OpScaleHub/versify/releases/latest" target="_blank">latest release page</a> or use the commands below.</p>
+            <p>Download the archive for your platform from the <a href="https://github.com/OpScaleHub/versify/releases/latest" target="_blank">latest release page</a> or use the commands below.</p>
 
             <div class="tabs">
                 <button class="tab-link active" data-os="linux">Linux</button>
@@ -79,6 +79,10 @@
                     <h3>macOS (amd64)</h3>
                     <pre><code id="macos-amd64-code"></code></pre>
                 </div>
+                <div class="code-block">
+                    <h3>macOS (arm64)</h3>
+                    <pre><code id="macos-arm64-code"></code></pre>
+                </div>
             </div>
 
             <div id="windows-instructions" class="tab-content">
@@ -86,15 +90,19 @@
                     <h3>Windows (amd64, PowerShell)</h3>
                     <pre><code id="windows-amd64-code"></code></pre>
                 </div>
+                <div class="code-block">
+                    <h3>Windows (arm64, PowerShell)</h3>
+                    <pre><code id="windows-arm64-code"></code></pre>
+                </div>
             </div>
         </section>
 
         <section id="usage" class="usage">
             <h2>Usage</h2>
             <div class="usage-content">
-                <p>Once installed, navigate to your Git repository and run the command with the desired flags. The tool outputs the final version to <strong>stdout</strong> and logs its progress to <strong>stderr</strong>.</p>
+                <p>Once installed, navigate to your Git repository and run the command with the desired flags. The tool outputs the final version to <strong>stdout</strong> and logs its progress to <strong>stderr</strong>. Errors exit with a non-zero status.</p>
                 <pre><code>versify [flags]</code></pre>
-                
+
                 <h3>Command-Line Flags</h3>
                 <div class="table-container">
                     <table>
@@ -106,26 +114,20 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td><code>--prefix</code></td>
-                                <td>The prefix for the version tag (e.g., `v`, `k8s`).</td>
-                                <td>`v`</td>
-                            </tr>
-                            <tr>
-                                <td><code>--baseline</code></td>
-                                <td>A specific version to use as the starting point, instead of the latest Git tag.</td>
-                                <td>(empty)</td>
-                            </tr>
-                            <tr>
-                                <td><code>--add-suffix</code></td>
-                                <td>Always add a suffix to the new version (e.g., for pre-releases or build metadata).</td>
-                                <td>`false`</td>
-                            </tr>
-                            <tr>
-                                <td><code>--suffix-format</code></td>
-                                <td>The format for the suffix when <code>--add-suffix</code> is used. Options: `short-hash`, `datetime`.</td>
-                                <td>`short-hash`</td>
-                            </tr>
+                            <tr><td><code>--prefix</code></td><td>Prefix for the version tag (e.g., <code>v</code>, <code>k8s-</code>).</td><td><code>v</code></td></tr>
+                            <tr><td><code>--baseline</code></td><td>SemVer version or Git ref to use as the starting point and commit range.</td><td>(empty)</td></tr>
+                            <tr><td><code>--add-suffix</code></td><td>Always add a suffix derived from the short hash or datetime.</td><td><code>false</code></td></tr>
+                            <tr><td><code>--suffix-format</code></td><td>Options: <code>short-hash</code>, <code>datetime</code>.</td><td><code>short-hash</code></td></tr>
+                            <tr><td><code>--prerelease</code></td><td>SemVer prerelease identifier (e.g., <code>rc</code>).</td><td>(empty)</td></tr>
+                            <tr><td><code>--build-metadata</code></td><td>SemVer build metadata (e.g., <code>build.1</code>).</td><td>(empty)</td></tr>
+                            <tr><td><code>--initial-version</code></td><td>Version to start from when no release tag exists.</td><td><code>0.0.0</code></td></tr>
+                            <tr><td><code>--path</code></td><td>Only analyze commits touching this path.</td><td>(empty)</td></tr>
+                            <tr><td><code>--config</code></td><td>Path to a config file (auto-discovers <code>./.versify.yaml</code>).</td><td>(empty)</td></tr>
+                            <tr><td><code>--no-config</code></td><td>Ignore any config file.</td><td><code>false</code></td></tr>
+                            <tr><td><code>--dir</code></td><td>Directory of the Git repository to analyze.</td><td><code>.</code></td></tr>
+                            <tr><td><code>--json</code></td><td>Print the full result as JSON.</td><td><code>false</code></td></tr>
+                            <tr><td><code>--github-output</code></td><td>Write step outputs to <code>$GITHUB_OUTPUT</code>.</td><td><code>false</code></td></tr>
+                            <tr><td><code>--verbose</code></td><td>Log every analyzed commit and its parsed bump.</td><td><code>false</code></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -141,6 +143,20 @@ Determined BUMP: MINOR (Found 'feat:' commit)</code></pre>
                     <h3>Example (stdout)</h3>
                     <pre><code>v0.2.0</code></pre>
                 </div>
+
+                <h3>Optional Configuration</h3>
+                <p>Add a <code>.versify.yaml</code> file to customize bump mappings, ignored commits, path scoping and prereleases. Explicit CLI flags override file values.</p>
+                <pre><code>prefix: v
+initial-version: 0.0.0
+path: ""
+add-suffix: false
+suffix-format: short-hash
+types:
+  feat: minor
+  fix: patch
+  perf: patch
+ignore:
+  - '^chore\(deps\):'</code></pre>
             </div>
         </section>
 
@@ -156,13 +172,16 @@ Determined BUMP: MINOR (Found 'feat:' commit)</code></pre>
             <div id="action-instructions" class="tab-content-cicd active">
                 <div class="code-block">
                     <h3>Usage as a GitHub Action</h3>
-                    <p>The easiest way to integrate Versify is by using the official GitHub Action. This is the recommended approach for most users.</p>
+                    <p>The action outputs <code>new_version</code>, <code>should_bump</code>, <code>bump</code>, <code>current_version</code>, <code>previous_version</code> and <code>release_notes</code>.</p>
                     <pre><code>name: Create Release
 
 on:
   push:
     branches:
       - main
+
+permissions:
+  contents: write
 
 jobs:
   release:
@@ -172,27 +191,26 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          fetch-tags: true
 
       - name: Get Next Version
         id: get_version
         uses: OpScaleHub/versify@v1
 
-      - name: Create Git Tag and GitHub Release
+      - name: Create GitHub Release
         if: steps.get_version.outputs.should_bump == 'true'
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.get_version.outputs.new_version }}
           name: Release ${{ steps.get_version.outputs.new_version }}
-          body: "See CHANGELOG for details."
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}</code></pre>
+          body: ${{ steps.get_version.outputs.release_notes }}</code></pre>
                 </div>
             </div>
 
             <div id="manual-instructions" class="tab-content-cicd">
                 <div class="code-block">
                     <h3>Manual CI/CD Integration</h3>
-                    <p>If you prefer not to use the GitHub Action or are using a different CI/CD platform, you can download and run the binary directly.</p>
+                    <p>Use the binary directly with <code>--github-output</code> or <code>--json</code> on any platform.</p>
                     <pre><code>name: Create Release
 
 on:
@@ -203,39 +221,33 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          fetch-tags: true
 
       - name: Download and Install Versify
         run: |
-          curl -L "https://github.com/OpScaleHub/versify/releases/latest/download/versify-linux-amd64" -o versify
-          chmod +x versify
-          sudo mv versify /usr/local/bin/
+          curl -L "https://github.com/OpScaleHub/versify/releases/latest/download/versify-linux-amd64.tar.gz" -o versify.tar.gz
+          tar -xzf versify.tar.gz
+          chmod +x versify-linux-amd64
+          sudo mv versify-linux-amd64 /usr/local/bin/versify
+          rm versify.tar.gz
 
       - name: Get Next Version
         id: get_version
-        run: |
-          VERSION=$(versify)
-          if [[ -z "$VERSION" ]]; then
-            echo "No version change detected."
-            echo "version=" >> $GITHUB_OUTPUT
-          else
-            echo "New version found: $VERSION"
-            echo "version=$VERSION" >> $GITHUB_OUTPUT
-          fi
+        run: versify --verbose --github-output
 
-      - name: Create Git Tag and GitHub Release
-        if: steps.get_version.outputs.version
-        uses: softprops/action-gh-release@v1
+      - name: Create GitHub Release
+        if: steps.get_version.outputs.should_bump == 'true'
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.get_version.outputs.version }}
-          name: Release ${{ steps.get_version.outputs.version }}
-          body: "See CHANGELOG for details."
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}</code></pre>
+          tag_name: ${{ steps.get_version.outputs.new_version }}
+          name: Release ${{ steps.get_version.outputs.new_version }}
+          body: ${{ steps.get_version.outputs.release_notes }}</code></pre>
                 </div>
             </div>
         </section>

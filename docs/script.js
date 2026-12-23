@@ -68,27 +68,38 @@ document.addEventListener('DOMContentLoaded', () => {
     // Populate installation commands
     const commands = {
         'linux-amd64': `curl -L "https://github.com/OpScaleHub/versify/releases/latest/download/versify-linux-amd64.tar.gz" -o versify.tar.gz
-tar -xzvf versify.tar.gz
+tar -xzf versify.tar.gz
 chmod +x versify-linux-amd64
 sudo mv versify-linux-amd64 /usr/local/bin/versify
 rm versify.tar.gz`,
         'linux-arm64': `curl -L "https://github.com/OpScaleHub/versify/releases/latest/download/versify-linux-arm64.tar.gz" -o versify.tar.gz
-tar -xzvf versify.tar.gz
+tar -xzf versify.tar.gz
 chmod +x versify-linux-arm64
 sudo mv versify-linux-arm64 /usr/local/bin/versify
 rm versify.tar.gz`,
         'macos-amd64': `curl -L "https://github.com/OpScaleHub/versify/releases/latest/download/versify-darwin-amd64.tar.gz" -o versify.tar.gz
-tar -xzvf versify.tar.gz
+tar -xzf versify.tar.gz
 chmod +x versify-darwin-amd64
 sudo mv versify-darwin-amd64 /usr/local/bin/versify
+rm versify.tar.gz`,
+        'macos-arm64': `curl -L "https://github.com/OpScaleHub/versify/releases/latest/download/versify-darwin-arm64.tar.gz" -o versify.tar.gz
+tar -xzf versify.tar.gz
+chmod +x versify-darwin-arm64
+sudo mv versify-darwin-arm64 /usr/local/bin/versify
 rm versify.tar.gz`,
         'windows-amd64': `$url = "https://github.com/OpScaleHub/versify/releases/latest/download/versify-windows-amd64.zip"
 $output = "versify.zip"
 Invoke-WebRequest -Uri $url -OutFile $output
 Expand-Archive -Path $output -DestinationPath .
-# Move to a directory in your PATH (e.g., C:\\Windows\\System32 or a custom one)
-# Make sure to run PowerShell as Administrator for this step
+# Requires PowerShell as Administrator
 Move-Item -Path ".\\versify-windows-amd64.exe" -Destination "C:\\Windows\\System32\\versify.exe"
+Remove-Item -Path $output`,
+        'windows-arm64': `$url = "https://github.com/OpScaleHub/versify/releases/latest/download/versify-windows-arm64.zip"
+$output = "versify.zip"
+Invoke-WebRequest -Uri $url -OutFile $output
+Expand-Archive -Path $output -DestinationPath .
+# Requires PowerShell as Administrator
+Move-Item -Path ".\\versify-windows-arm64.exe" -Destination "C:\\Windows\\System32\\versify.exe"
 Remove-Item -Path $output`
     };
 
