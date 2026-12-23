@@ -16,8 +16,11 @@ FROM alpine:3.20
 
 # Versify invokes the git CLI to inspect tags and commits. The workspace is
 # bind-mounted from the host with its UID, so allow any repository ownership.
-RUN apk add --no-cache git \
-    && git config --global --add safe.directory '*'
+# Use git's environment config because GitHub overrides HOME at runtime.
+RUN apk add --no-cache git
+ENV GIT_CONFIG_COUNT=1 \
+    GIT_CONFIG_KEY_0=safe.directory \
+    GIT_CONFIG_VALUE_0=*
 
 COPY --from=builder /versify /versify
 COPY entrypoint.sh /entrypoint.sh
