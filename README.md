@@ -171,7 +171,7 @@ jobs:
 
       - name: Get Next Version
         id: get_version
-        uses: OpScaleHub/versify@v1 # Or './' to run from a local clone
+        uses: OpScaleHub/versify@v0.6.0 # Or './' to run from a local clone
 
       - name: Create GitHub Release
         if: steps.get_version.outputs.should_bump == 'true'

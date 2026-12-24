@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Versify - Automated SemVer for Go Projects</title>
+    <title>Versify - Automated SemVer from Conventional Commits</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 </head>
@@ -195,7 +195,7 @@ jobs:
 
       - name: Get Next Version
         id: get_version
-        uses: OpScaleHub/versify@v1
+        uses: OpScaleHub/versify@v0.6.0
 
       - name: Create GitHub Release
         if: steps.get_version.outputs.should_bump == 'true'
@@ -254,7 +254,7 @@ jobs:
     </main>
 
     <footer>
-        <p>&copy; 2025 OpScaleHub. All rights reserved.</p>
+        <p>&copy; 2026 OpScaleHub. All rights reserved.</p>
         <div class="social-links">
             <a href="https://github.com/OpScaleHub/versify" target="_blank"><i class="fab fa-github"></i></a>
         </div>
